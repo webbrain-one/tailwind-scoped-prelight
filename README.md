@@ -1,3 +1,5 @@
+
+
 # Scoped Preflight with Tailwind CSS 3
 ### Add Tailwind to an existing project without breaking existing styles and still benefit from preflight defaults.
 
@@ -15,7 +17,16 @@ stylus scoped-preflight.stylus -o scoped-preflight.css
 ```
 ### **Step 2**
 
-Copy the contents of scoped-preflight.css under base layer in input.css.
+Disable the default preflight in `tailwind.config.js` to prevent conflicts:
+```js
+module.exports = {
+  // ...
+  corePlugins: {
+    preflight: false,
+  }
+}
+```
+Then, copy the contents of `scoped-preflight.css` into the `@layer base` block in `input.css`.
 
 ### **Step 3**
 That's it :) Start the tailwind cli: 
